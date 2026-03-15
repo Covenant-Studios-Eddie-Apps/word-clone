@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --background: #09090b;
+  --foreground: #fafafa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Tile pop animation - when a letter is typed */
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.animate-pop {
+  animation: pop 0.1s ease-in-out;
+}
+
+/* Tile flip animation - when a row is revealed */
+@keyframes flip {
+  0% {
+    transform: rotateX(0deg);
+    background-color: transparent;
+    border-color: rgb(82, 82, 91); /* zinc-600 */
+  }
+  49% {
+    transform: rotateX(-90deg);
+    background-color: transparent;
+    border-color: rgb(82, 82, 91);
+  }
+  50% {
+    transform: rotateX(-90deg);
+    background-color: var(--flip-color, rgb(63 63 70));
+    border-color: var(--flip-color, rgb(63 63 70));
+  }
+  100% {
+    transform: rotateX(0deg);
+    background-color: var(--flip-color, rgb(63 63 70));
+    border-color: var(--flip-color, rgb(63 63 70));
+  }
+}
+
+.animate-flip {
+  animation: flip 0.5s ease forwards;
+  backface-visibility: hidden;
+}
+
+/* Shake animation - when an invalid guess is entered */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Bounce animation for win */
+@keyframes bounce-in {
+  0% { transform: scale(0.8); opacity: 0; }
+  70% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.4s ease-out;
+}
